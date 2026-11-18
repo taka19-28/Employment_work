@@ -10,16 +10,16 @@
 	</header>
 	<main>
 		<section class = "food_add">
-			<h2>食品情報入力</h2>
+			<h2>商品情報入力</h2>
 			<form> <!--サーバーに送る-->
 				<ul>
 					<li>
 						<label for="name">商品名</label>
-						<input type="text" name="name" id="name">
+						<input type="text" name="name" id="name" required>
 					</li>
 					<li>
 						<label for="date">期限</label>
-						<input type="date" name="date" id="date">
+						<input type="date" name="date" id="date" required>
 					</li>
 					<li>
 						<label for="quantity">個数</label>
@@ -32,7 +32,19 @@
 			</form>
 		</section>
 		<section class = "food_date">
-			
+			<h2>登録した商品</h2>
+			<section class="food_quick">
+				<h3>期限が近い食品</h3>
+				<table>
+					<tr><th>商品名</th><th>期限</th><th>個数</th><th>状態</th></tr>
+				</table>
+			</section>
+			<section class="food_other">
+				<h3>その他の食品</h3>
+				<table>
+					<tr><th>商品名</th><th>期限</th><th>個数</th><th>状態</th></tr>
+				</table>
+			</section>
 		</section>
 	</main>
 </body>
