@@ -1,0 +1,27 @@
+@charset "UTF-8";
+
+header {
+	width: 1200px;
+	margin: 0 auto;
+}
+
+ul {
+	list-style: none;
+}
+
+li {
+	margin: auto;
+}
+
+a {
+	text-decoration: none;
+}
+
+.nav_main {
+	display: block;
+}
+
+.nav_main ul {
+	display: flex;
+	justify-content: space-between;
+}
