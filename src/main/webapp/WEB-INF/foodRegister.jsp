@@ -21,5 +21,27 @@
 			</ul>
 		</nav>
 	</header>
+	<main>
+		<form action="Register" method="post">
+		<h2>食品登録</h2>
+		<p>
+		食品名<br>
+		<input type="text" id="foodname" class="textbox" required>
+		</p>
+		<p>
+		賞味期限<br>
+		<input type="date" id="deadline" required>
+		</p>
+		<p>
+		数量<br>
+		<input type="number" id="quantity">
+		</p>
+		<p>
+		メモ<br>
+		<input type="test" id="memo" class="textbox">
+		</p>
+		<input type="submit" value="登録">
+	</form>
+	</main>
 </body>
 </html>
