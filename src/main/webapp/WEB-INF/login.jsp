@@ -15,7 +15,7 @@
 		</p>
 		<p>
 		パスワード<br>
-		<input type="text" id="pass" class="textbox">
+		<input type="password" id="pass" class="textbox">
 		</p>
 		<input type="submit">
 	</form>
