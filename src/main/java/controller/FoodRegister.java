@@ -1,6 +1,8 @@
 package controller;
 
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
@@ -20,8 +22,30 @@ public class FoodRegister extends HttpServlet {
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
+		request.setCharacterEncoding("UTF-8");
+		
+		String foodname = request.getParameter("foodname");
+		String deadline = request.getParameter("deadline");
+		String quantity = request.getParameter("quantity");
+		String storage = request.getParameter("storage");
+		String memo = request.getParameter("memo");
+		String unit = request.getParameter("unit");
+		
+		LocalDate deadlineDate = LocalDate.parse(deadline);
+		BigDecimal quantityValue = null;
+
+		if (quantity != null && !quantity.isBlank()) {
+		    quantityValue = new BigDecimal(quantity);
+		}
+		
+		System.out.println("食品名：" + foodname);
+		System.out.println("趣味期限：" + deadlineDate);
+		System.out.println("数量：" + quantityValue + unit);
+		System.out.println("保管場所：" + storage);
+		System.out.println("メモ：" + memo);
+		
+		request.getRequestDispatcher("/WEB-INF/foodRegister.jsp")
+	       .forward(request, response);
 	}
 
 }

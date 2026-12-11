@@ -22,23 +22,35 @@
 		</nav>
 	</header>
 	<main>
-		<form action="Register" method="post">
+	<form action="FoodRegister" method="post">
 		<h2>食品登録</h2>
 		<p>
 		食品名<br>
-		<input type="text" id="foodname" class="textbox" required>
+		<input type="text" id="foodname" name="foodname" class="textbox" required>
 		</p>
 		<p>
 		賞味期限<br>
-		<input type="date" id="deadline" required>
+		<input type="date" id="deadline" name="deadline" required>
 		</p>
 		<p>
-		数量<br>
-		<input type="number" id="quantity">
+		数量（任意）<br>
+		<input type="number" id="quantity" name="quantity" min="0.01" step="0.01">
+		<select id="unit" name="unit">
+			<option value="" selected>選択してください</option>
+			<option value="g">g</option>
+			<option value="kg">kg</option>
+			<option value="ml">mL</option>
+			<option value="l">L</option>
+			<option value="個">個</option>
+		</select>
 		</p>
 		<p>
-		メモ<br>
-		<input type="test" id="memo" class="textbox">
+		保管場所（任意）<br>
+		<input type="text" id="storage" name="storage">
+		</p>
+		<p>
+		メモ（任意）<br>
+		<textarea id="memo" name="memo" class="textbox"></textarea>
 		</p>
 		<input type="submit" value="登録">
 	</form>
