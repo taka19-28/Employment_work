@@ -22,15 +22,17 @@
 		</nav>
 	</header>
 	<main>
+	<h2>食品登録</h2>
+	<p class="error">${errorMessage}</p>
 	<form action="FoodRegister" method="post">
-		<h2>食品登録</h2>
+		
 		<p>
 		食品名<br>
-		<input type="text" id="foodname" name="foodname" class="textbox" required>
+		<input type="text" id="foodname" name="foodname" class="textbox" >
 		</p>
 		<p>
 		賞味期限<br>
-		<input type="date" id="deadline" name="deadline" required>
+		<input type="date" id="deadline" name="deadline">
 		</p>
 		<p>
 		数量（任意）<br>
@@ -54,6 +56,7 @@
 		</p>
 		<input type="submit" value="登録">
 	</form>
-	</main>
+	
+</main>
 </body>
 </html>
