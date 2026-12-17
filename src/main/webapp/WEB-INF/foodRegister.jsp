@@ -48,7 +48,13 @@
 		</p>
 		<p>
 		保管場所（任意）<br>
-		<input type="text" id="storage" name="storage">
+    		<select id="storage" name="storage">
+        <option value="" selected>選択してください</option>
+        <option value="冷蔵庫">冷蔵庫</option>
+        <option value="冷凍庫">冷凍庫</option>
+        <option value="常温">常温</option>
+        <option value="その他">その他</option>
+    </select>
 		</p>
 		<p>
 		メモ（任意）<br>

@@ -2,7 +2,6 @@ package controller;
 
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.sql.Connection;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -14,9 +13,8 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import dao.FoodDao;
 import model.Food;
-import util.DBConnection;
+import service.FoodService;
 
 @WebServlet("/FoodRegister")
 public class FoodRegister extends HttpServlet {
@@ -24,33 +22,6 @@ public class FoodRegister extends HttpServlet {
       
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-		try (Connection conn = DBConnection.getConnection()) {
-
-	        System.out.println("データベース接続成功！");
-
-	    } catch (SQLException e) {
-
-	        System.out.println("データベース接続失敗");
-	        e.printStackTrace();
-
-	    }
-
-		Food food = new Food();
-		
-		food.setFoodName("牛乳(仮)");
-		food.setExpirationDate(LocalDate.of(2026, 12, 25));
-		
-		FoodDao dao = new FoodDao();
-		
-		try {
-		    int result = dao.insert(food);
-
-		    System.out.println("登録件数：" + result);
-
-		} catch (SQLException e) {
-		    e.printStackTrace();
-		}
-		
 		RequestDispatcher dispatcher
 		= request.getRequestDispatcher("WEB-INF/foodRegister.jsp");
 		dispatcher.forward(request, response);
@@ -105,19 +76,8 @@ public class FoodRegister extends HttpServlet {
 		    }
 		}
 		
-		if (quantityValue != null
-		        && quantityValue.compareTo(BigDecimal.ZERO) <= 0) {
-
-			request.setAttribute("errorMessage", "数量は0より大きい値を入力してください");
-
-		    request.getRequestDispatcher("/WEB-INF/foodRegister.jsp")
-		           .forward(request, response);
-
-		    return;
-		}
-		
 		try {
-		    deadlineDate = LocalDate.parse(deadline);;
+		    deadlineDate = LocalDate.parse(deadline);
 
 		} catch (DateTimeParseException e) {
 			request.setAttribute("errorMessage", "賞味期限の形式が正しくありません");
@@ -128,8 +88,43 @@ public class FoodRegister extends HttpServlet {
 		    return;
 		}
 		
-		request.getRequestDispatcher("/WEB-INF/foodRegister.jsp")
-	       .forward(request, response);
+		Food food = new Food();
+
+		food.setFoodName(foodname);
+		food.setExpirationDate(deadlineDate);
+		food.setQuantity(quantityValue);
+		food.setUnit(unit);
+		food.setStorage(storage);
+		food.setMemo(memo);
+		
+		FoodService service = new FoodService();
+
+		try {
+
+		    int result = service.register(food);
+
+		    System.out.println("登録件数：" + result);
+
+		    response.sendRedirect(
+		            request.getContextPath() + "/FoodRegister");
+
+		} catch (IllegalArgumentException e) {
+
+		    request.setAttribute("errorMessage", e.getMessage());
+
+		    request.getRequestDispatcher("/WEB-INF/foodRegister.jsp")
+		           .forward(request, response);
+
+		} catch (SQLException e) {
+
+		    e.printStackTrace();
+
+		    request.setAttribute("errorMessage",
+		            "食品の登録に失敗しました");
+
+		    request.getRequestDispatcher("/WEB-INF/foodRegister.jsp")
+		           .forward(request, response);
+		}
 	}
 
 }
