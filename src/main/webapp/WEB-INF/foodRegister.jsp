@@ -96,6 +96,12 @@
 		<input type="submit" value="登録">
 	</form>
 	
+	<p>
+    <a href="${pageContext.request.contextPath}/Index">
+        食品一覧に戻る
+    </a>
+</p>
+	
 </main>
 
 <script>
