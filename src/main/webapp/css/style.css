@@ -33,3 +33,13 @@ a {
 .error {
     color: red;
 }
+
+.success {
+	color: green;
+    font-weight: bold;
+}
+
+.success:empty,
+.error:empty {
+    display: none;
+}
