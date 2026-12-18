@@ -33,6 +33,11 @@ public class FoodService {
 	    food.setStorage(blankToNull(food.getStorage()));
 	    food.setStorageOther(blankToNull(food.getStorageOther()));
 	    food.setMemo(blankToNull(food.getMemo()));
+	    
+	 // 「その他」以外の場合は自由入力の値を保存しない
+	    if (!"その他".equals(food.getStorage())) {
+	        food.setStorageOther(null);
+	    }
 		
 		// 数量チェック
 		validateQuantity(food.getQuantity());
