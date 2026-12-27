@@ -2,6 +2,7 @@ package service;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.util.List;
 
 import dao.FoodDao;
 import model.Food;
@@ -92,6 +93,10 @@ public class FoodService {
 	    return value.strip();
 	}
 	
-	
+	public List<Food> getFoodList() throws SQLException {
+
+	    return dao.findAll();
+
+	}
 	
 }
